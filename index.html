@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rust WASM Encryptor</title>
+  <script type="module" src="./app.js"></script>
+  <style>
+   body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  width: 500px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+textarea, input {
+  width: 96%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  width: 48%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+}
+
+.encrypt {
+  background: #28a745;
+}
+
+.decrypt {
+  background: #007bff;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.output-wrapper {
+  position: relative;
+  margin-top: 10px;
+}
+
+.output {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  min-height: 60px;
+  word-break: break-all;
+}
+
+/* Very small copy icon top-right */
+.copy-btn {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px; /* very small */
+  padding: 2px;
+  color: #555;
+  text-align: right;
+}
+
+.copy-btn:hover {
+  color: #000;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🔐 Rust WASM Encryptor</h2>
+
+    <textarea id="plaintext" rows="10"  placeholder="Enter text..."></textarea>
+
+    <input id="key" value="12345678901234567890123456789012" placeholder="32-byte key (exactly 32 characters)" />
+    <input id="iv" value="1234567890123456" placeholder="16-byte IV (exactly 16 characters)" />
+
+    <div class="buttons">
+      <button class="encrypt" id="encryptBtn">Encrypt</button>
+      <button class="decrypt" id="decryptBtn">Decrypt</button>
+    </div>
+
+      <div class="output-wrapper">
+        <div class="output" id="output"></div>
+        <button class="copy-btn" id="copyBtn" title="Copy">Copy text 📋</button>
+      </div>
+  </div>
+
+</body>
+</html>
+<!-- 
+  const key = encoder.encode("12345678901234567890123456789012"); // 32 bytes
+  const iv  = encoder.encode("1234567890123456"); // 16 bytes -->
